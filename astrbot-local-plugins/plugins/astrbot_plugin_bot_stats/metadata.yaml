@@ -1,0 +1,7 @@
+name: astrbot_stats
+display_name: AstrBot 统计
+desc: 通过“统计 / 数据 / 状态”输出消息量、Token 消耗、余额、运行状态和插件数量。
+version: 1.1.0
+author: Seuur
+repo: ""
+astrbot_version: ">=4.14.0"

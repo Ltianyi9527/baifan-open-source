@@ -1,0 +1,7 @@
+name: social_watch
+display_name: 好友与私聊提醒
+desc: 好友申请先通知主人并等待同意/拒绝；开启后把有趣的私聊转发给主人。
+version: 1.0.0
+author: Seuur
+repo: ""
+astrbot_version: ">=4.14.0"

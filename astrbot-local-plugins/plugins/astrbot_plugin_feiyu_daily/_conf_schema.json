@@ -1,0 +1,42 @@
+{
+  "hot_count": {
+    "description": "每次抓多少条B站热门",
+    "type": "int",
+    "default": 10
+  },
+  "stance_max": {
+    "description": "每轮最多注入几条立场",
+    "type": "int",
+    "default": 6
+  },
+  "daily_hour": {
+    "description": "每天几点刷新热门（0-23）",
+    "type": "int",
+    "default": 12
+  },
+  "owner_qq": {
+    "description": "主人的 QQ 号（群里 @ / 识别主人用，留空则不做主人识别）",
+    "type": "string",
+    "default": ""
+  },
+  "owner_bili_uid": {
+    "description": "主人在B站的 UID（私信用）",
+    "type": "string",
+    "default": ""
+  },
+  "owner_bili_name": {
+    "description": "主人在B站的昵称",
+    "type": "string",
+    "default": ""
+  },
+  "bili_sessdata": {
+    "description": "B站 SESSDATA（登录态，敏感；不填则只读公开数据）",
+    "type": "string",
+    "default": ""
+  },
+  "bili_jct": {
+    "description": "B站 bili_jct（CSRF token，敏感；不填则不发评论）",
+    "type": "string",
+    "default": ""
+  }
+}

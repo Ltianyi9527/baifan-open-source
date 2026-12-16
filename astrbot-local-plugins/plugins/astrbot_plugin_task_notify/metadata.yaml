@@ -1,0 +1,6 @@
+name: astrbot_plugin_task_notify
+display_name: 任务完成通知
+desc: 监视一个目录里新出现的文件（默认 *.glb），发现后通过 AstrBot 会话通知 owner。
+version: 0.2.0
+author: Seuur
+repo: ""

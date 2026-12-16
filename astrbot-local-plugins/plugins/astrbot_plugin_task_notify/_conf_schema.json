@@ -1,0 +1,22 @@
+{
+  "watch_dir": {
+    "description": "要监视的目录（绝对路径或 ~ 开头）",
+    "type": "string",
+    "default": ""
+  },
+  "owner_umo": {
+    "description": "接收通知的会话 UMO，例如 qq-napcat:FriendMessage:123456",
+    "type": "string",
+    "default": ""
+  },
+  "pattern": {
+    "description": "要通知的文件通配符",
+    "type": "string",
+    "default": "*.glb"
+  },
+  "label": {
+    "description": "通知文案里对新文件的称呼",
+    "type": "string",
+    "default": "文件"
+  }
+}

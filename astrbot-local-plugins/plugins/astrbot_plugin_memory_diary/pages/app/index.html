@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>助手记忆日记</title>
+    <link rel="stylesheet" href="style.css?v=6" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div>
+          <h1>助手记忆日记</h1>
+          <p class="sub">按会话隔离的日记。开启后只暂存聊天素材，每天自动整理成一篇第一人称日记；生成后删除素材，助手可通过 read_diary 读取自己的日记。</p>
+        </div>
+        <button id="refreshBtn" class="btn ghost" type="button">刷新</button>
+      </header>
+
+      <div class="layout">
+        <aside class="sidebar">
+          <div class="sidebar-head">
+            <input id="sessionFilter" type="search" placeholder="筛选会话..." />
+          </div>
+          <div id="sessionList" class="session-list"></div>
+          <div class="add-box">
+            <div class="add-title">添加或选择会话</div>
+            <select id="sessionSelect">
+              <option value="">从已有会话选择...</option>
+            </select>
+            <input
+              id="newUmo"
+              type="text"
+              placeholder="或手动输入 snowluma:GroupMessage:123456"
+            />
+            <input id="newName" type="text" placeholder="显示名称（可选）" />
+            <button id="addBtn" class="btn" type="button">添加并开启</button>
+          </div>
+        </aside>
+
+        <main class="content">
+          <div class="content-head">
+            <div>
+              <h2 id="currentTitle">选择一个会话</h2>
+              <p id="currentMeta" class="meta">左侧打开一个会话查看日记。</p>
+            </div>
+            <div class="actions">
+              <button id="clearBtn" class="btn danger" type="button" disabled>清空本会话日记</button>
+            </div>
+          </div>
+
+          <div class="searchbar">
+            <input id="queryInput" type="search" placeholder="搜索这个会话的日记，例如：服务器、上次说的..." />
+            <button id="searchBtn" class="btn" type="button">搜索</button>
+            <button id="resetSearchBtn" class="btn ghost" type="button">显示全部</button>
+          </div>
+
+          <div id="status" class="status"></div>
+          <div id="entries" class="entries"></div>
+
+          <section class="source-card">
+            <div class="source-head">
+              <div>
+                <h3>跨会话读取</h3>
+                <p class="meta">除了本会话，还可以读取哪些会话的日记。只影响助手读取，不会合并或复制日记。</p>
+              </div>
+              <button id="saveSourcesBtn" class="btn" type="button" disabled>保存读取范围</button>
+            </div>
+            <div class="read-limit-row">
+              <label>每次最多读取
+                <input id="readLimitInput" type="number" min="1" max="20" value="5" />
+                篇日记
+              </label>
+              <button id="saveReadLimitBtn" class="btn ghost small" type="button" disabled>保存篇数</button>
+              <span id="readLimitStatus" class="meta"></span>
+            </div>
+            <div id="sourceList" class="source-list"></div>
+            <div id="sourceStatus" class="status"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script src="/api/plugin/page/bridge-sdk.js"></script>
+    <script src="script.js?v=6"></script>
+  </body>
+</html>

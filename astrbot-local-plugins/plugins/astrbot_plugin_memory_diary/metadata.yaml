@@ -1,0 +1,15 @@
+name: memory_diary
+display_name: 记忆日记
+short_desc: 按会话隔离的每日日记，可调读取篇数并跨会话授权读取。
+desc: >-
+  为每个群聊/私聊单独保存日记：开启后暂存聊天素材，每天自动整理成一篇
+  第一人称日记，生成后删除原始素材；提供 WebUI 管理页面，可调每次读取
+  篇数、图形化授权跨会话读取，并允许助手通过 read_diary 读取。
+version: 2.3.0
+author: Seuur
+repo: ""
+astrbot_version: ">=4.14.0"
+tags:
+  - 记忆
+  - 日记
+  - WebUI

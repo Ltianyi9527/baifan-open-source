@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+build/
+art_src/
+audio/raw/
+audio/*stem*.wav
+audio/mix*.wav
+out/*空间感版*
+.DS_Store
+Thumbs.db

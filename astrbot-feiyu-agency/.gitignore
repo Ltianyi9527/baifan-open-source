@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.bak*
+.env
+data/
+plugin_data/
+*.db
+*.jsonl
+.DS_Store
+Thumbs.db

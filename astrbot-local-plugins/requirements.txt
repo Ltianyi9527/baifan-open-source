@@ -1,0 +1,5 @@
+# 除 AstrBot 自带的运行环境外，这些插件用到的第三方包：
+httpx
+Pillow
+psutil
+quart

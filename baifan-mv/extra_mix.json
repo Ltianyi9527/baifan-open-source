@@ -1,0 +1,44 @@
+[
+  {
+    "id": "H3",
+    "start": 1.55,
+    "gain": 0.55,
+    "pan": 0,
+    "echo": true
+  },
+  {
+    "id": "H1",
+    "start": 47.16,
+    "gain": 0.5,
+    "pan": -0.35,
+    "echo": true
+  },
+  {
+    "id": "H2",
+    "start": 48.05,
+    "gain": 0.38,
+    "pan": 0.35,
+    "echo": true
+  },
+  {
+    "id": "H1",
+    "start": 150.36,
+    "gain": 0.36,
+    "pan": -0.35,
+    "echo": true
+  },
+  {
+    "id": "H2",
+    "start": 153.4,
+    "gain": 0.34,
+    "pan": 0.35,
+    "echo": true
+  },
+  {
+    "id": "H3",
+    "start": 180.35,
+    "gain": 0.42,
+    "pan": 0,
+    "echo": false
+  }
+]

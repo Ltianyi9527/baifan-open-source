@@ -1,0 +1,22 @@
+name: astrbot_plugin_strip_reminder
+display_name: 内部标记清理
+short_desc: 发送前剥掉 system_reminder 等内部标记，避免模型学着往外吐
+version: 1.0.0
+author: Seuur
+desc: |
+  兜底清理插件。
+
+  背景：AstrBot 会往请求里注入 <system_reminder>（时间、User ID 等）。
+  如果这些标签出现在用户消息正文里，模型会模仿这个格式，
+  导致回复里出现内部机器文本。
+
+  本插件在 on_decorating_result 阶段统一剥离：
+  - <system_reminder>…</system_reminder> 及半截标签
+  - <Quoted Message> 标签
+  - <tool_use> / <function_call> 残留
+  - 裸露的 &&分类键&& 标记
+  - 以 {"id": "call_ 开头的工具调用 JSON
+
+  剥完如果整条消息只剩空串，直接丢弃，不发空气泡。
+repo: ""
+astrbot_version: ">=4.0"

@@ -1,0 +1,27 @@
+{
+  "admin_uin": {
+    "description": "管理员（主人）的 QQ 号",
+    "type": "string",
+    "default": ""
+  },
+  "bot_uin": {
+    "description": "机器人自己的 QQ 号；不填则只排除管理员",
+    "type": "string",
+    "default": ""
+  },
+  "forward_dms": {
+    "description": "是否把有趣的私聊转发给管理员",
+    "type": "bool",
+    "default": false
+  },
+  "bot_name": {
+    "description": "通知里显示的机器人名字",
+    "type": "string",
+    "default": "机器人"
+  },
+  "forward_model": {
+    "description": "判断私聊是否值得转发所用的 DeepSeek 模型名",
+    "type": "string",
+    "default": "deepseek-flash"
+  }
+}

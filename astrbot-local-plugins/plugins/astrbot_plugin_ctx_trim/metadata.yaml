@@ -1,0 +1,6 @@
+name: astrbot_plugin_ctx_trim
+display_name: 上下文图片瘦身
+desc: 把对话历史里的图片缩小（最长边 256px、JPEG q40）后放回上下文，只保留当前这条消息的图片原样。图片进上下文会让请求慢 10 倍以上。
+version: 1.0.0
+author: Seuur
+repo: ""

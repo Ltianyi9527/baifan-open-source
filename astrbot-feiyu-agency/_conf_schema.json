@@ -1,0 +1,92 @@
+{
+  "enabled": {
+    "description": "启用自主循环",
+    "type": "bool",
+    "default": true
+  },
+  "interval_minutes": {
+    "description": "多少分钟醒一次",
+    "type": "int",
+    "default": 45
+  },
+  "probability": {
+    "description": "每次醒来真的去做的概率（0~1）",
+    "type": "float",
+    "default": 0.45
+  },
+  "daily_max_actions": {
+    "description": "每天最多主动做几件事",
+    "type": "int",
+    "default": 6
+  },
+  "cooldown_minutes": {
+    "description": "两次动作之间至少隔多少分钟",
+    "type": "int",
+    "default": 90
+  },
+  "quiet_start_hour": {
+    "description": "安静时段开始（小时，0-23）",
+    "type": "int",
+    "default": 0
+  },
+  "quiet_end_hour": {
+    "description": "安静时段结束（小时，0-23）",
+    "type": "int",
+    "default": 8
+  },
+  "owner_qq": {
+    "description": "主人的 QQ 号（@ / 识别主人，留空则相关功能不可用）",
+    "type": "string",
+    "default": ""
+  },
+  "group_umo": {
+    "description": "群会话 ID（形如 qq-napcat:GroupMessage:123456789）",
+    "type": "string",
+    "default": ""
+  },
+  "dm_umo": {
+    "description": "好友会话 ID（形如 qq-napcat:FriendMessage:123456789）",
+    "type": "string",
+    "default": ""
+  },
+  "owner_bili_uid": {
+    "description": "主人在B站的 UID（私信/@ 用）",
+    "type": "string",
+    "default": ""
+  },
+  "owner_bili_name": {
+    "description": "主人在B站的昵称",
+    "type": "string",
+    "default": ""
+  },
+  "memory_max": {
+    "description": "最多存多少条记忆（超出淘汰最轻的）",
+    "type": "int",
+    "default": 40
+  },
+  "memory_inject": {
+    "description": "每轮注入几条记忆",
+    "type": "int",
+    "default": 6
+  },
+  "reflect_hour": {
+    "description": "每天几点做回顾（0-23）",
+    "type": "int",
+    "default": 23
+  },
+  "jimeng_api_key": {
+    "description": "火山方舟 API Key（画图用；留空则画不了）",
+    "type": "string",
+    "default": ""
+  },
+  "jimeng_model": {
+    "description": "画图模型名或推理接入点 ID",
+    "type": "string",
+    "default": "doubao-seedream-4-5-250908"
+  },
+  "draw_daily_max": {
+    "description": "每天最多画几张（防超额）",
+    "type": "int",
+    "default": 8
+  }
+}
