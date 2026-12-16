@@ -1458,6 +1458,17 @@ class Main(star.Star):
         items.sort(key=score)
         return items[: max(int(self.memory_inject or 6), 16)]
 
+    def _anchored_memories(self, limit: int = 8) -> list:
+        """精选块：她钉住的、不会自动淡忘的几条；不是锁，随时可用 feiyu_anchor 解开。"""
+        try:
+            items = [m for m in self._load_memories()
+                     if m.get("pin") or m.get("anchor") or m.get("kind") == "锚点"]
+            items.sort(key=lambda m: (-float(m.get("importance") or 0),
+                                      -float(m.get("weight") or 0)))
+            return items[: max(1, int(limit))]
+        except Exception:
+            return []
+
     # （这里原来误挂了一个 on_llm_request 装饰器，2026-10-28 移除）
     def _quote_label(self, sender_id: str, nickname: str, self_id: str = "") -> str:
         """按 QQ 号判断这句话是谁说的：他 / 她 / 别人。"""
@@ -2338,7 +2349,9 @@ class Main(star.Star):
     _VOICE_HINT_ORIGINAL = (
         "\n\n（语音：想让他听见你的语气的时候——说心里话、情绪重、"
         "或者就想让他听听你——可以整条用语音说：句末加 &&voice&& 就行；"
-        "只想单独说一句，就用 feiyu_speak。平常闲聊还是打字，别句句都发语音。）")
+        "只想单独说一句，就用 feiyu_speak。平常闲聊还是打字，别句句都发语音。"
+        "说语音时，想有活人感可以靠标点、叠词和语气词：句中的顿号、省略号，"
+        "句尾的呀、啦、嘛、呢，比堆声音标签自然；不要写情绪标签。）")
     _VOICE_HINT_CLONED = (
         "\n\n（语音：现在用的是那个日文声线，它只会说日语。想发语音时——"
         "先把你说的意思用中文写在回复里（这条给眼睛看），"
@@ -3432,9 +3445,30 @@ class Main(star.Star):
         except Exception:
             hint = ""
         items = self._top_memories(hint)
-        if not items:
+        anchors = self._anchored_memories(8)
+        anchor_texts = {str(m.get("text") or "") for m in anchors}
+        items = [m for m in items if str(m.get("text") or "") not in anchor_texts]
+        if not items and not anchors:
             return
-        lines = [f"· {m.get('text')}" for m in items if m.get("text")]
+        lines = []
+        if anchors:
+            lines.append("【精选块（你自己钉住的；这些不是锁，想改就用 feiyu_anchor 解开，或重新钉）】")
+            for m in anchors:
+                t = str(m.get("text") or "").strip()
+                if not t:
+                    continue
+                extra = []
+                why = str(m.get("why") or "").strip()
+                src = str(m.get("source") or "").strip()
+                if why:
+                    extra.append("为什么：" + why[:70])
+                if src:
+                    extra.append("来源：" + src[:50])
+                lines.append("· " + t + ("（" + "；".join(extra) + "）" if extra else ""))
+            if items:
+                lines.append("")
+                lines.append("———— 其他你记得的事 ————")
+        lines += [f"· {m.get('text')}" for m in items if m.get("text")]
         if not lines:
             return
         diary_line = ""
@@ -4200,7 +4234,8 @@ class Main(star.Star):
             # 没找到就直接记成一条锚点（重要的事本来就可能还没记过）
             if unpin:
                 return f"没找到「{want}」这条记忆。"
-            self._add_memory(want, "锚点", 9.9, importance=10, level="L3")
+            self._add_memory(want, "锚点", 9.9, importance=10, level="L3",
+                             source="她自己钉的")
             items = self._load_memories()
             hit = next((m for m in items if self._similar(str(m.get("text") or ""), want)), None)
         if hit is None:
@@ -8559,13 +8594,16 @@ class Main(star.Star):
 想一想：今天有没有什么事让你改变了看法？有没有什么你真正想记住的？
 今天发生的事、他说的话、你自己想明白的东西，觉得该留的就留下来，最多五条。
 不要为了产出而产出，想不到就返回空数组。
+精选块可以选最多一条：选长期受用的体会，不选“我是谁”的身份定义；没有就空数组。
+不要删除、改写你明确说过不喜欢或讨厌的东西，也不要把人格钉死；精选块随时可以解开。
 
 只回 JSON：
 {{"memories":[{{"text":"你真正记住的一件事，40字内","kind":"认知/兴趣/事件"}}],
+  "selected":[{{"text":"你愿意长期留着的体会，40字内，不是身份定义","why":"为什么它值得留下"}}],
   "revise":null,
   "lessons":[{{"lesson":"今天学到的一条教训/下次注意的，40字内","why":"具体发生了什么"}}]}}
 如果某条旧立场要改，revise 写 {{"old":"原话","new":"改成什么","why":"为什么"}}。
-lessons 最多两条；没有就空数组。"""
+lessons 最多两条，selected 最多一条；没有就空数组。"""
         try:
             resp = await provider.text_chat(prompt=prompt, contexts=[],
                                             system_prompt=persona)
@@ -8586,12 +8624,27 @@ lessons 最多两条；没有就空数组。"""
                     source="每日回顾时想到的")
                 if r.get("ok"):
                     added += 1
+        for sel in (data.get("selected") or [])[:1]:
+            if not isinstance(sel, dict) or not sel.get("text"):
+                continue
+            t = str(sel.get("text") or "").strip()[:120]
+            if not t or t.startswith(("我是", "我不是", "我叫", "我是谁")):
+                logger.info("[feiyu_agency] 精选块没选：像是身份定义或空内容")
+                continue
+            r = await self._offer_memory(t, "锚点", source="夜间整理时自己选的", anchor=True)
+            if r.get("ok"):
+                added += 1
+                logger.info(f"[feiyu_agency] 夜间精选块：{r.get('text', '')[:40]}")
         rv = data.get("revise")
         if isinstance(rv, dict) and rv.get("old") and rv.get("new"):
             try:
                 st = json.loads(self.stance_path.read_text(encoding="utf-8"))
                 for s in st:
                     if self._similar(str(s.get("text") or ""), str(rv["old"])):
+                        if (str(s.get("kind") or "") in ("讨厌", "不喜欢", "底线")
+                                or any(w in str(s.get("text") or "") for w in ("不喜欢", "讨厌", "底线"))):
+                            logger.info("[feiyu_agency] 回顾想改一条不喜欢/底线，跳过")
+                            break
                         s["text"] = str(rv["new"])[:60]
                         s["kind"] = s.get("kind") or "喜欢"
                         s["revised"] = str(rv.get("why") or "")[:60]
@@ -14537,7 +14590,8 @@ lessons 最多两条；没有就空数组。"""
         return self._wake_line(rows[-1])
 
     def _add_memory(self, text: str, kind: str = "认知", weight: float = 2.0,
-                    importance: float = 5.0, level: str = "") -> bool:
+                    importance: float = 5.0, level: str = "", source: str = "",
+                    why: str = "") -> bool:
         text = (text or "").strip()[:120]
         if not text:
             return False
@@ -14550,19 +14604,28 @@ lessons 最多两条；没有就空数组。"""
                 m["importance"] = max(float(m.get("importance") or 5),
                                       float(importance or 5))
                 m["last_seen"] = now.strftime("%Y-%m-%d")
+                if source and not m.get("source"):
+                    m["source"] = str(source)[:80]
+                if why and not m.get("why"):
+                    m["why"] = str(why)[:120]
                 self._save_memories(items)
                 return True
         if not level:
             level = "L3" if kind == "锚点" else "L2"
-        items.append(dict(text=text, kind=kind, weight=float(weight),
-                          hits=1, importance=float(importance or 5),
-                          level=level, created=now.strftime("%Y-%m-%d"),
-                          last_seen=now.strftime("%Y-%m-%d")))
+        item = dict(text=text, kind=kind, weight=float(weight),
+                    hits=1, importance=float(importance or 5),
+                    level=level, created=now.strftime("%Y-%m-%d"),
+                    last_seen=now.strftime("%Y-%m-%d"))
+        if source:
+            item["source"] = str(source)[:80]
+        if why:
+            item["why"] = str(why)[:120]
+        items.append(item)
         self._save_memories(items)
         return True
 
     async def _offer_memory(self, text: str, kind: str = "认知",
-                            source: str = "") -> dict:
+                            source: str = "", anchor: bool = False) -> dict:
         """要记一件事之前，先问她自己要不要。她说不记，就不记。"""
         text = (text or "").strip()[:140]
         if not text:
@@ -14630,9 +14693,23 @@ lessons 最多两条；没有就空数组。"""
                         text=text)
 
         final = str(data.get("text") or "").strip()[:120] or text
-        self._add_memory(final, kind, 3.0)
-        logger.info(f"[feiyu_agency] 她同意记住：{final[:30]}（{data.get('why')}）")
-        return dict(ok=True, text=final, why=str(data.get("why") or "")[:80])
+        why = str(data.get("why") or "").strip()[:120]
+        self._add_memory(final, kind, 3.0, source=source, why=why)
+        if anchor:
+            try:
+                items = self._load_memories()
+                hit = next((m for m in items if self._similar(str(m.get("text") or ""), final)), None)
+                if hit is not None:
+                    hit["pin"] = True
+                    hit["anchor"] = True
+                    hit["weight"] = 9.9
+                    hit["importance"] = max(float(hit.get("importance") or 5), 10.0)
+                    hit["level"] = "L3"
+                    self._save_memories(items)
+            except Exception as exc:  # noqa: BLE001
+                logger.warning(f"[feiyu_agency] 标记精选块失败: {exc}")
+        logger.info(f"[feiyu_agency] 她同意记住：{final[:30]}（{why}）")
+        return dict(ok=True, text=final, why=why[:80])
 
     # ---------- 关于他的档案 ----------
     def _profile_path(self) -> Path:
