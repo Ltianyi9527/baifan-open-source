@@ -18,7 +18,7 @@
 | [make_voice.py](make_voice.py) / [make_music.py](make_music.py) | 声音与配乐生成 |
 | [render.py](render.py) / [mvlib.py](mvlib.py) | 逐帧画面与编码 |
 | [make_cover.py](make_cover.py) / [prep_assets.py](prep_assets.py) | 封面与素材处理 |
-| [B站发布信息.md](B站发布信息.md) | 备用发布文案（只作文案储备，未上传） |
+| [B站发布信息.md](B站发布信息.md) | 实际上传的标题、简介、置顶评论、标签与稿件地址 |
 
 `assets/` 包含成品用到的 2D 立绘、表情图与背景；`audio/voice/` 包含逐句口播 wav（可直接混音）；`audio/raw/`、stem 和中间混音不入库，脚本可以重新生成。
 

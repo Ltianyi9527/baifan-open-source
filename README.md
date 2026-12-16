@@ -2,6 +2,9 @@
 
 这是白饭相关四个项目的公开整理：MV 工程、AstrBot 本地小插件、自动 MV 工具，以及 AstrBot 自主行为插件快照。
 
+- B站成片：【开源】白饭使用说明书｜她不是客服，她叫白饭 — https://www.bilibili.com/video/BV1DWmQzeEmS
+- 开源仓库：https://github.com/Ltianyi9527/baifan-open-source
+
 | 目录 | 内容 | 许可 | 状态 |
 | --- | --- | --- | --- |
 | [baifan-mv](baifan-mv) | 《白饭使用说明书》MV 工程：口播、配乐、画面、封面、成片和素材 | 代码 MIT；立绘/AI 声音见仓库内 NOTICE | 脚本可运行；已抽帧、混音、编译检查；第三方美术/AI 声音授权见 NOTICE |
