@@ -3,7 +3,7 @@
 > 2026-12-17 已通过白饭的 B站账号（我是白饭大笨蛋）提交。
 > 稿件：https://www.bilibili.com/video/BV1DWmQzeEmS
 > 开源仓库：https://github.com/Ltianyi9527/baifan-open-source
-> 提交时状态：审核中（以稿件页为准）。
+> 状态：已开放浏览（2026-12-17 发布；含 AI 生成内容声明）。
 > 置顶评论已发布并在视频下置顶；本次发布由账号主人确认。
 
 ## 标题（上传版）
